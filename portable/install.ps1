@@ -81,7 +81,16 @@ try {
     $env:PYTHONUTF8 = "1"; $env:PYTHONIOENCODING = "utf-8"
     Push-Location $TargetDir
     try {
-        & $vpy -m pip install --upgrade pip --quiet
+        & $vpy -m ensurepip --upgrade
+        if ($LASTEXITCODE -ne 0) {
+            throw "Could not initialize pip."
+        }
+
+        & $vpy -m pip install --upgrade pip setuptools wheel
+        if ($LASTEXITCODE -ne 0) {
+            throw "Could not upgrade pip."
+        }
+
         & $vpy setup.py
         if ($LASTEXITCODE -ne 0) { throw "Installing the libraries failed. See $log" }
     } finally { Pop-Location }

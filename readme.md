@@ -1,4 +1,9 @@
-# 🤖 JARVIS-LV
+<h1>
+  🤖 JARVIS-LV
+  <a href="https://github.com/Karanveer05/JARVIS-LV/releases/latest/download/JARVIS-Setup.exe">
+    <img align="right" src="https://img.shields.io/badge/Click%20Here To%20Download-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Click Here To Download">
+  </a>
+</h1>
 
 ### A voice AI assistant that hears, sees, speaks and controls your computer, and keeps working offline.
 

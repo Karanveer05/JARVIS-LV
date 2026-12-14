@@ -237,6 +237,14 @@ def main() -> int:
 
         problem = stamp_icon(target, ROOT / "config" / "jarvis.ico")
         print("Icon              : " + ("config/jarvis.ico stamped on the .exe" if not problem else f"NOT applied ({problem})"))
+        subprocess.run(
+            [
+                "pyi-set_version",
+                str(HERE / "version_info.txt"),
+                str(target)
+            ],
+            check=True
+        )
         sha = hashlib.sha256(target.read_bytes()).hexdigest()
         print(f"Files packed      : {len(files)} + uninstall.ps1")
         print(f"Secrets checked   : {len(secrets)} values, 0 found in any file")
